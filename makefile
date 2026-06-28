@@ -1,10 +1,21 @@
 CC = gcc
+CFLAGS = -Wall -Wextra
 
+SRC = main.c src/pdp/cpu.c
+OBJ = $(SRC:.c=.o)
 
-BIN = kiwi11
+OUT = kiwi11
 
+all: $(OUT)
 
-$(BIN): main.c
-	$(CC) $< -o $@
+$(OUT): $(OBJ)
+	$(CC) $(CFLAGS) $^ -o $@ -Iinclude
 
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@ -Iinclude
+
+.PHONY: clean
+
+clean:
+	rm -f $(OUT)
 
