@@ -5,6 +5,6 @@
 
 
 #define KWFETCH(M, R) \
-	((M)[(R) + 1] << 8) | M[(R)]
+	((M)[(R) + 1] << 8) | (M)[(R)]
 
 #endif

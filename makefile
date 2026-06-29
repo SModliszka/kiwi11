@@ -1,7 +1,12 @@
 CC = gcc
 CFLAGS = -Wall -Wextra
 
-SRC = main.c src/pdp/cpu.c
+SRC = \
+	main.c \
+	src/pdp/cpu.c \
+	src/pdp/gs.c \
+	src/pdp/instruction_double.c
+
 OBJ = $(SRC:.c=.o)
 
 OUT = kiwi11
@@ -17,5 +22,5 @@ $(OUT): $(OBJ)
 .PHONY: clean
 
 clean:
-	rm -f $(OUT)
+	rm -f $(OUT) $(OBJ)
 

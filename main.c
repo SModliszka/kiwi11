@@ -4,7 +4,8 @@
 #include <pdp/cpu.h>
 
 static byte globmem[] = {
-	0044, 0000
+	0x49, 0x13,
+	0000, 0000
 };
 
 int main(void) {
@@ -15,15 +16,17 @@ int main(void) {
 	kw_cpuinit(&sys);
 
 	kw_cpustep(&sys);
+	kw_cpustep(&sys);
 
 	printf("pdp-11:\n");
-	printf("r0: %o\n", sys.cpu.r0);
-	printf("r1: %o\n", sys.cpu.r1);
-	printf("r2: %o\n", sys.cpu.r2);
-	printf("r3: %o\n", sys.cpu.r3);
-	printf("r4: %o\n", sys.cpu.r4);
-	printf("r5: %o\n", sys.cpu.r5);
-	printf("sp: %o\n", sys.cpu.sp);
-	printf("pc: %o\n", sys.cpu.pc);
+	printf("r0: %o\n", sys.cpu.r[0]);
+	printf("r1: %o\n", sys.cpu.r[1]);
+	printf("r2: %o\n", sys.cpu.r[2]);
+	printf("r3: %o\n", sys.cpu.r[3]);
+	printf("r4: %o\n", sys.cpu.r[4]);
+	printf("r5: %o\n", sys.cpu.r[5]);
+	printf("sp: %o\n", sys.cpu.r[6]);
+	printf("pc: %o\n", sys.cpu.r[7]);
+
 	return 0;
 }
