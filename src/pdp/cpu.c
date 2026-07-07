@@ -4,13 +4,14 @@
 
 #include <helpers/fetch.h>
 
+
 void kw_cpuinit(ctx_t *ctx) {
 	ctx->cpu.r[0] = 0;
 	ctx->cpu.r[1] = 0;
 	ctx->cpu.r[2] = 0;
 	ctx->cpu.r[3] = 0;
 	ctx->cpu.r[4] = 0;
-	ctx->cpu.r[5] = 10;
+	ctx->cpu.r[5] = 0;
 
 	ctx->cpu.r[6] = 0;
 	ctx->cpu.r[7] = 0;
@@ -42,4 +43,6 @@ void kw_cpustep(ctx_t *ctx) {
 	group_s[opcode](ctx);
 }
 
+/*
 
+*/
